@@ -1,0 +1,123 @@
+# -----------------------------
+# Python / Django
+# -----------------------------
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+
+# C extensions, eggs, build outputs
+*.so
+*.egg
+*.egg-info
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.venv
+
+# Django local files
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# Django static/media output (common locations)
+# If you use collectstatic to a folder, ignore its target
+/staticfiles/
+/static/
+/media/
+/mediafiles/
+# If your STATIC_ROOT is different, add that path (e.g. /static_root/)
+
+# Secret / env files
+.env
+.env.*
+.env.local
+.env.*.local
+
+# -----------------------------
+# Frontend (Node / npm / Yarn / pnpm)
+# -----------------------------
+# Node modules — huge, should never be committed
+node_modules/
+
+# Local frontend build outputs (adjust to your setup)
+# React (create-react-app) / generic builds
+/build/
+/dist/
+/public/build/
+
+# Next.js
+.next/
+out/
+
+# Vite
+/.vite/
+/dist/
+
+# Parcel
+.parcel-cache/
+
+# pnpm
+.pnpm-store/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Lockfiles: DO NOT IGNORE — keep them in repo (uncomment only to ignore if you have a specific reason)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# -----------------------------
+# Editors / OS / tooling
+# -----------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# swap / temp files
+*.swp
+*.swo
+*~ 
+
+.DS_Store
+Thumbs.db
+
+# Python test / coverage / type-check
+htmlcov/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# -----------------------------
+# Docker / CI
+# -----------------------------
+# Docker local files (optional)
+docker-compose.override.yml
+
+# -----------------------------
+# Misc backup / temp
+# -----------------------------
+*.bak
+*.tmp
+
+# -----------------------------
+# Optional: ignore migrations in third-party or generated apps
+# (I generally recommend committing migrations — see note)
+# -----------------------------
+# */migrations/*.py
+# !*/migrations/__init__.py

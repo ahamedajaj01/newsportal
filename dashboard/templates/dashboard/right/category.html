@@ -1,0 +1,43 @@
+{% extends "dashboard/dashboard_base.html" %} 
+{% block content %}
+<div class="main-content" id="main-content">
+  <header>Manage Your Dashboard</header>
+  <h2>Category List</h2>
+  <a href="{% url 'dashboard:category_create' %}" class="btn btn-success">Add New Category</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Category</th>
+        <th>Desciption</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+    
+      {% for category in categories %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+
+        <td>
+          <a
+            href="#"
+            class="badge rounded-pill bg-primary text-decoration-none px-3 py-2 tag-pill"
+          >
+            #{{ category.name }}
+          </a>
+        </td>
+<td>{{ category.description|default_if_none:"No description available" }}</td>
+        <td>
+          <a href="#" class="btn btn-success btn-sm">Edit</a>
+          <a href="#" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock content %}

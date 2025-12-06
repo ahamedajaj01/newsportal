@@ -1,0 +1,18 @@
+ <div class="sidebar" id="sidebar">
+      <h2>Dashboard</h2>
+      <ul>
+        <li>
+          <a href="{% url 'dashboard:dashboard_tags' %}">Tags</a>
+        </li>
+        <li>
+          <a href="{% url 'dashboard:dashboard_category' %}">Categories</a>
+        </li>
+        <li>
+          <a href="/dashboard">Posts</a>
+        </li>
+        <li>
+         <a href="{% url 'reports:users' %}">Download Users 
+          </a>
+        </li>
+      </ul>
+    </div>
