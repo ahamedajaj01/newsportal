@@ -1,0 +1,18 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block content  %}
+<div class="main-content p-4" id="main-content">
+<h3>Delete Post</h3>
+ <p>Are you sure you want to delete <strong>{{ object.title }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete</button>
+{% if object.published_at %}
+        <a href="{% url 'dashboard:admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+
+{% else %}
+        <a href="{% url 'dashboard:draft_post' %}" class="btn btn-secondary">Cancel</a>
+{% endif %}    </form>
+</div>
+
+{% endblock content  %}

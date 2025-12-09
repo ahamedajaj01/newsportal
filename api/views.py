@@ -1,10 +1,11 @@
 from rest_framework import permissions, viewsets,exceptions
 from django.contrib.auth.models import Group, User
-from api.serializers import AdvertisementSerializer,ContactSerializer, GroupSerializer, UserSerializer,TagSerializer,CategorySerializers,PostSerializer,PostPublishSerializer, NewsLetterSerializer
-from newspaper.models import Advertisement, Contact, Tag,Category,Post, NewsLetter
+from api.permissions import IsStaffOrOwner
+from api.serializers import UserRegistrationSerializer,CommentSerializer,AdvertisementSerializer,ContactSerializer, GroupSerializer, UserSerializer,TagSerializer,CategorySerializers,PostSerializer,PostPublishSerializer, NewsLetterSerializer
+from newspaper.models import Advertisement, Comment, Contact, Tag,Category,Post, NewsLetter
 from django.db.models import Q
 from rest_framework.response import Response
-from rest_framework.generics import ListAPIView, RetrieveAPIView
+from rest_framework.generics import ListAPIView, RetrieveAPIView, CreateAPIView
 from rest_framework.views import APIView
 from rest_framework import status
 from django.utils import timezone
@@ -154,3 +155,59 @@ class AdvertisementViewSet(viewsets.ModelViewSet):
         if self.action in ["list","retrieve","destroy"]:
             return [permissions.IsAdminUser()]
         return super().get_permissions()
+    
+class CommentListCreateApiView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get_permissions(self):
+        if self.request.method == "POST":
+            return [permissions.IsAuthenticated()]
+        return [permissions.IsAdminUser()]
+    
+    def get(self,request,post_id,*args,**kwargs):
+        comments = Comment.objects.filter(post=post_id).order_by("-created_at")
+        serialized_data = CommentSerializer(comments, many=True).data
+        return Response(serialized_data,status=status.HTTP_200_OK)
+    
+    def post(self,request,post_id,*args,**kwargs):
+        serializer = CommentSerializer(data=request.data)
+        if serializer.is_valid(raise_exception=True):
+            serializer.save(post_id=post_id, user=request.user)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+class CommentDetailApiView(APIView):
+    permission_classes = [IsStaffOrOwner]
+
+    def get_object(self,pk):
+        try:
+            obj = Comment.objects.get(pk=pk)
+            self.check_object_permissions(self.request, obj)
+            return obj
+        except Comment.DoesNotExist:
+            raise exceptions.NotFound({"detail":"Comment not found"})
+    
+    def get(self, request,post_id,pk,*args,**kwargs):
+        comment = self.get_object(pk)
+        serialized_data = CommentSerializer(comment).data
+        return Response(serialized_data,status=status.HTTP_200_OK)
+    
+    def put(self, request,post_id,pk,*args,**kwargs):
+        comment = self.get_object(pk)
+        serializer = CommentSerializer(comment).data
+        if serializer.is_valid(raise_exception = True):
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+    def patch(self, request,post_id,pk,*args,**kwargs):
+        comment = self.get_object(pk)
+        serializer = CommentSerializer(comment, data=request.data, partial=True)
+        if serializer.is_valid(raise_exception = True):
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+    def delete(self, request,post_id,pk,*args,**kwargs):
+        comment = self.get_object(pk)
+        comment.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+class UserRegistrationView(CreateAPIView):
+    serializer_class = UserRegistrationSerializer
+    permission_classes = [permissions.AllowAny]

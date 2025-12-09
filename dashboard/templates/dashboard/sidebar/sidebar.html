@@ -8,7 +8,10 @@
           <a href="{% url 'dashboard:dashboard_category' %}">Categories</a>
         </li>
         <li>
-          <a href="/dashboard">Posts</a>
+          <a href="{% url 'dashboard:admin_dashboard' %}">Posts</a>
+        </li>
+        <li>
+          <a href="{% url 'dashboard:draft_post' %}">Draft Posts</a>
         </li>
         <li>
          <a href="{% url 'reports:users' %}">Download Users 

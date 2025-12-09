@@ -22,4 +22,7 @@ urlpatterns = [
     path("post-publish/",views.PostPublishViewSet.as_view(),name="post-publish-api"),
     path("post-by-category/<int:category_id>/",views.PostListByCategoryView.as_view(),name="post-list-by-category-api"),
     path("post-by-tag/<int:tag_id>/",views.PostListByTagView.as_view(),name="post-list-by-tag-api"),
+    path("post/<int:post_id>/comments/",views.CommentListCreateApiView.as_view(),name="comment-list-create-api"),
+    path("post/<int:post_id>/comments/<int:pk>/",views.CommentDetailApiView.as_view(),name="comment-detail-api"),
+    path("register/",views.UserRegistrationView.as_view(),name="user-registration-api")
 ]
