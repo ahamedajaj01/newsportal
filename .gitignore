@@ -35,9 +35,6 @@ db.sqlite3-journal
 # If your STATIC_ROOT is different, add that path (e.g. /static_root/)
 
 # Secret / env files
-.env
-.env.*
-.env.local
 .env.*.local
 
 # -----------------------------
@@ -80,7 +77,6 @@ pnpm-debug.log*
 # -----------------------------
 # Editors / OS / tooling
 # -----------------------------
-.vscode/
 .idea/
 *.sublime-project
 *.sublime-workspace
@@ -121,3 +117,4 @@ docker-compose.override.yml
 # -----------------------------
 # */migrations/*.py
 # !*/migrations/__init__.py
+config.bat

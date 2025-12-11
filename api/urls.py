@@ -5,24 +5,46 @@ from api import views
 router = routers.DefaultRouter()
 router.register(r"users", views.UserViewSet)
 router.register(r"groups", views.GroupViewSet)
-router.register(r"tags",views.TagViewSet)
-router.register(r"categories",views.CategoryViewSet)
-router.register(r"posts",views.PostViewSet)
-router.register(r"contacts",views.ContactViewSet)
-router.register(r"newsletter",views.NewsLetterViewSet)
-router.register(r"advertisement",views.AdvertisementViewSet)
+router.register(r"tags", views.TagViewSet)
+router.register(r"categories", views.CategoryViewSet)
+router.register(r"posts", views.PostViewSet)
+router.register(r"contacts", views.ContactViewSet)
+router.register(r"newsletter", views.NewsLetterViewSet)
+router.register(r"advertisement", views.AdvertisementViewSet)
 
 # Wire up our API using automatic URL routing.
 # Additionally, we include login URLs for the browsable API.
 urlpatterns = [
     path("", include(router.urls)),
     path("api-auth/", include("rest_framework.urls", namespace="rest_framework")),
-    path("draft-list/",views.DrafListView.as_view(),name = "draft-list-api"),
-    path("draft-detail/<int:pk>/",views.DraftDetailView.as_view(),name = "draft-detail-api"),
-    path("post-publish/",views.PostPublishViewSet.as_view(),name="post-publish-api"),
-    path("post-by-category/<int:category_id>/",views.PostListByCategoryView.as_view(),name="post-list-by-category-api"),
-    path("post-by-tag/<int:tag_id>/",views.PostListByTagView.as_view(),name="post-list-by-tag-api"),
-    path("post/<int:post_id>/comments/",views.CommentListCreateApiView.as_view(),name="comment-list-create-api"),
-    path("post/<int:post_id>/comments/<int:pk>/",views.CommentDetailApiView.as_view(),name="comment-detail-api"),
-    path("register/",views.UserRegistrationView.as_view(),name="user-registration-api")
+    path("draft-list/", views.DrafListView.as_view(), name="draft-list-api"),
+    path(
+        "draft-detail/<int:pk>/",
+        views.DraftDetailView.as_view(),
+        name="draft-detail-api",
+    ),
+    path("post-publish/", views.PostPublishViewSet.as_view(), name="post-publish-api"),
+    path(
+        "post-by-category/<int:category_id>/",
+        views.PostListByCategoryView.as_view(),
+        name="post-list-by-category-api",
+    ),
+    path(
+        "post-by-tag/<int:tag_id>/",
+        views.PostListByTagView.as_view(),
+        name="post-list-by-tag-api",
+    ),
+    path(
+        "post/<int:post_id>/comments/",
+        views.CommentListCreateApiView.as_view(),
+        name="comment-list-create-api",
+    ),
+    path(
+        "post/<int:post_id>/comments/<int:pk>/",
+        views.CommentDetailApiView.as_view(),
+        name="comment-detail-api",
+    ),
+    path(
+        "register/", views.UserRegistrationView.as_view(), name="user-registration-api"
+    ),
 ]
